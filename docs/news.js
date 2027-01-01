@@ -1,0 +1,1 @@
+window.EDUHUB_NEWS = [];
