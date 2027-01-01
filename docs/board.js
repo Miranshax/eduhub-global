@@ -61,13 +61,13 @@
     async function refresh(){
       if(document.hidden)return;
       try{
-        const r=await fetch('news.js',{cache:'no-store'});
+        const r=await fetch('news.js?v='+Math.floor(Date.now()/300000),{cache:'no-store'});
         if(!r.ok)return;
         const match=(await r.text()).trim().match(/^window\.EDUHUB_NEWS = (\[.*\]);$/s);
         if(match)update(JSON.parse(match[1]));
       }catch{}
     }
-    setInterval(refresh,300000);
+    refresh();setInterval(refresh,300000);
     document.addEventListener('visibilitychange',refresh);
   }
 })();
