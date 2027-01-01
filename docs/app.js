@@ -58,6 +58,7 @@ function results(){
 }
 function card(p){const id=p.id,s=personal.saved.includes(id);return `<article><div class="photo">${p.pic?`<img src="assets/${p.pic}.jpg" alt="" loading="lazy" decoding="async">`:`<div class="category-art" aria-hidden="true">${icon(catIcon(p.kind))}<span>${esc(p.kind)}</span></div>`}<span class="tag">${flag(p.country)}${p.country}</span><button class="icon ${s?'saved':''}" aria-label="${esc(p.title)} — saqlash" aria-pressed="${s}" data-act="save" data-id="${id}">${icon('bookmark')}</button></div><div class="detail"><div class="meta">${icon('date')}${deadlineLabel(p)}<span class="tag ${closed(p)?'closed':p.fund==='Pullik'?'pay':''}">${p.fund}</span></div><div class="status-line ${closed(p)?'expired':''}">${status(p)} · ${esc(p.kind)}</div><h3><button class="link-title" data-act="detail" data-id="${id}">${p.title}</button></h3><div class="meta">${p.level.join(' · ')}</div></div><div class="bottom"><label class="pick"><input type="checkbox" data-pick="${id}" ${personal.compare.includes(id)?'checked':''}>Taqqoslash</label><button data-act="detail" data-id="${id}">Batafsil</button></div></article>`}
 function render(){
+ const heroCounts={"#hero-total":programs.length,"#hero-open":programs.filter(p=>["Qabul ochiq","Doimiy / ochiq"].includes(status(p))).length,"#hero-expired":programs.filter(closed).length};for(const [k,v] of Object.entries(heroCounts)){const el=$(k);if(el)el.textContent=v}const hp=$("#hero-pending"),pending=heroCounts["#hero-total"]-heroCounts["#hero-open"]-heroCounts["#hero-expired"];if(hp)hp.textContent=pending?pending+" ta dasturda qabulni rasmiy sahifadan aniqlashtiring.":"";
  sync();const a=results();$('#title').textContent=savedOnly?'Saqlanganlar':f.match?'Qiziqishga mos natijalar':f.q?'Qidiruv natijalari':f.cat||'Barcha dasturlar';$('#count').textContent=a.length;
  $('#categories').innerHTML=cats.map((c,i)=>`<button data-act="category" data-id="${i}" class="${(f.cat||cats[0])===c?'on':''}" aria-pressed="${(f.cat||cats[0])===c}">${icon(catIcon(c))}${c}<small class="cat-count">${i?programs.filter(p=>inCat(p,c)).length:programs.length}</small></button>`).join('');
  $('#badge').hidden=!personal.saved.length;$('#badge').textContent=personal.saved.length;$('#ct').textContent='Taqqoslash'+(personal.compare.length?' ('+personal.compare.length+')':'');
@@ -108,6 +109,7 @@ document.addEventListener('click',e=>{
  case 'saved':reset();savedOnly=true;render();jump();break;
  case 'filter':case 'match':filters(act==='match');break;
  case 'clear':$('#filters').querySelectorAll('select,input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value=''});break;
+ case 'navcat':reset();f.cat=cats[+id]||'';render();jump();break;
  case 'category':f.cat=cats[+id]==='Barchasi'?'':cats[+id];render();break;
  case 'remove':delete f[id];render();break;
  case 'detail':details(p);break;
