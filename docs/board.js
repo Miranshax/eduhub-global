@@ -19,7 +19,7 @@
       const card = document.createElement('section');
       card.className='news-card';
       const when=text('time',dateStr(p.day));when.dateTime=p.day;
-      card.append(when,text('h3',p.title));if(typeof p.image==='string'&&/^elon\/[a-f0-9]{16}\.png$/.test(p.image)){const img=document.createElement('img');img.className='news-poster';img.src=p.image;img.alt=p.title+' — EduHub';img.loading='lazy';card.append(img)}card.append(text('p',p.body));
+      card.append(when,text('h3',p.title));if(typeof p.image==='string'&&/^elon\/[a-f0-9]{16}\.png$/.test(p.image)){const img=document.createElement('img');img.className='news-poster';img.src=p.image+'?v=20270102-brand2';img.alt=p.title+' — EduHub';img.loading='lazy';card.append(img)}card.append(text('p',p.body));
       const link=text('a','Rasmiy manba');
       link.href=p.url;link.rel='noopener noreferrer';link.target='_blank';
       if(/^[a-f0-9]{16}$/.test(p.slug)){
@@ -43,7 +43,7 @@
       const p=items[0];
       title.textContent='Kunlik e’lon';
       date.dateTime=p.day;date.textContent=dateStr(p.day);
-      const thumb=document.getElementById('news-thumb');if(thumb){const validImage=typeof p.image==='string'&&/^elon\/[a-f0-9]{16}\.png$/.test(p.image);thumb.hidden=!validImage;if(validImage){thumb.src=p.image;thumb.alt=p.title}}
+      const thumb=document.getElementById('news-thumb');if(thumb){const validImage=typeof p.image==='string'&&/^elon\/[a-f0-9]{16}\.png$/.test(p.image);thumb.hidden=!validImage;if(validImage){thumb.src=p.image+'?v=20270102-brand2';thumb.alt=p.title}}
       story.textContent=p.title;story.onclick=()=>{if(/^[a-f0-9]{16}$/.test(p.slug))location.href='elon/'+p.slug+'.html';else openNews([p])};
       more.onclick=()=>openNews(items);
     }else{
