@@ -15,7 +15,7 @@ const byId=id=>programs.find(p=>p.id===id),unique=a=>[...new Set(a)];
 const end=p=>Date.parse(p.end||p.date+'T23:59:59+05:00'),closed=p=>p.date&&Date.now()>end(p);
 const deadlineLabel=p=>p.ongoing?'Doimiy / rasmiy sahifa':dateStr(p.date);
 const dateStr=d=>d?Number(d.slice(8))+'-'+['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'][+d.slice(5,7)-1]+' '+d.slice(0,4):'Joylar to‘lguncha';
-const status=p=>closed(p)?'Qabul yopilgan':p.ongoing?'Doimiy / holatni tekshiring':p.rolling?'Joylar bo‘lsa ochiq':'Qabul ochiq';
+const status=p=>closed(p)?'Qabul yopilgan':p.id==='millennium'?'Qabul holatini tekshiring':p.ongoing?'Doimiy / ochiq':p.rolling?'Joylar bo‘lsa ochiq':'Qabul ochiq';
 function audit(list){
  const keys=new Map(),errors=[];
  for(const p of list){
@@ -36,7 +36,7 @@ const modal=$('#dialog');let timer;
 function notify(msg){let el=modal.open?$('#feedback'):$('#toast');el.hidden=false;el.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,3100)}
 function persist(){try{localStorage.setItem('eduhub-v1',JSON.stringify(personal))}catch{notify('Brauzer saqlashga ruxsat bermadi. O‘zgarishlar vaqtincha saqlanadi.')}}
 function theme(){document.body.classList.toggle('dark',personal.dark);$('[data-act=theme]').innerHTML=icon(personal.dark?'sun':'moon')}theme();
-const fields={country:['Davlat',unique(programs.flatMap(countries)).sort()],level:['Ta’lim bosqichi',levels],fund:['Moliyalashtirish',unique(programs.map(p=>p.fund))],fee:['Ariza to‘lovi',['Bepul','Pullik','Aniqlashtirish kerak']],status:['Qabul holati',['Ochiq','Yopilgan']],date:['Ariza muddati',['30 kun ichida','60 kun ichida','Joylar to‘lguncha']]};
+const fields={country:['Davlat',unique(programs.flatMap(countries)).sort()],level:['Ta’lim bosqichi',levels],fund:['Moliyalashtirish',unique(programs.map(p=>p.fund))],fee:['Ariza to‘lovi',['Bepul','Pullik','Aniqlashtirish kerak']],status:['Qabul holati',['Ochiq','Yopilgan','Aniqlashtirish kerak']],date:['Ariza muddati',['30 kun ichida','60 kun ichida','Joylar to‘lguncha']]};
 let f={},savedOnly=false;
 function readUrl(){let u=new URLSearchParams(location.search);f={};for(let k of Object.keys(fields))if(fields[k][1].includes(u.get(k)))f[k]=u.get(k);
 for(let k of ['ielts','match'])if(u.get(k)==='1')f[k]='1';
@@ -52,13 +52,13 @@ function rank(p,query){
 }
 function feeType(p){return !p.fee?'Aniqlashtirish kerak':p.fee==='Bepul'?'Bepul':'Pullik'}
 function results(){
- let a=programs.filter(p=>(!savedOnly||personal.saved.includes(p.id))&&(!f.country||countries(p).includes(f.country))&&(!f.cat||inCat(p,f.cat))&&(!f.level||p.level.includes(f.level))&&(!f.fund||p.fund===f.fund)&&(!f.fee||feeType(p)===f.fee)&&(!f.status||(closed(p)?'Yopilgan':'Ochiq')===f.status)&&(!f.ielts||p.noIELTS)&&(!f.age||!p.min||(+f.age>=p.min&&+f.age<=p.max))&&(!f.date||(f.date==='Joylar to‘lguncha'?p.rolling:(!closed(p)&&end(p)-Date.now()<=parseInt(f.date)*864e5)))&&(!f.q||(f.match?rank(p,f.q)>0:norm(corpus[programs.indexOf(p)]).includes(norm(f.q))||norm(f.q).split(' ').every(w=>norm(corpus[programs.indexOf(p)]).includes(w)))));
+ let a=programs.filter(p=>(!savedOnly||personal.saved.includes(p.id))&&(!f.country||countries(p).includes(f.country))&&(!f.cat||inCat(p,f.cat))&&(!f.level||p.level.includes(f.level))&&(!f.fund||p.fund===f.fund)&&(!f.fee||feeType(p)===f.fee)&&(!f.status||(closed(p)?'Yopilgan':p.id==='millennium'?'Aniqlashtirish kerak':'Ochiq')===f.status)&&(!f.ielts||p.noIELTS)&&(!f.age||!p.min||(+f.age>=p.min&&+f.age<=p.max))&&(!f.date||(f.date==='Joylar to‘lguncha'?p.rolling:(!closed(p)&&end(p)-Date.now()<=parseInt(f.date)*864e5)))&&(!f.q||(f.match?rank(p,f.q)>0:norm(corpus[programs.indexOf(p)]).includes(norm(f.q))||norm(f.q).split(' ').every(w=>norm(corpus[programs.indexOf(p)]).includes(w)))));
 
  if(f.sort==='date')a.sort((x,y)=>Number(!!closed(x))-Number(!!closed(y))||((end(x)||Infinity)-(end(y)||Infinity))||x.title.localeCompare(y.title));else if(f.sort==='name')a.sort((x,y)=>x.title.localeCompare(y.title));else if(f.match&&f.q)a.sort((x,y)=>rank(y,f.q)-rank(x,f.q));return a
 }
 function card(p){const id=p.id,s=personal.saved.includes(id);return `<article><div class="photo">${p.pic?`<img src="assets/${p.pic}.jpg" alt="" loading="lazy" decoding="async">`:`<div class="category-art" aria-hidden="true">${icon(catIcon(p.kind))}<span>${esc(p.kind)}</span></div>`}<span class="tag">${flag(p.country)}${p.country}</span><button class="icon ${s?'saved':''}" aria-label="${esc(p.title)} — saqlash" aria-pressed="${s}" data-act="save" data-id="${id}">${icon('bookmark')}</button></div><div class="detail"><div class="meta">${icon('date')}${deadlineLabel(p)}<span class="tag ${closed(p)?'closed':p.fund==='Pullik'?'pay':''}">${p.fund}</span></div><div class="status-line ${closed(p)?'expired':''}">${status(p)} · ${esc(p.kind)}</div><h3><button class="link-title" data-act="detail" data-id="${id}">${p.title}</button></h3><div class="meta">${p.level.join(' · ')}</div></div><div class="bottom"><label class="pick"><input type="checkbox" data-pick="${id}" ${personal.compare.includes(id)?'checked':''}>Taqqoslash</label><button data-act="detail" data-id="${id}">Batafsil</button></div></article>`}
 function render(){
- sync();const a=results();$('#title').textContent=savedOnly?'Saqlanganlar':f.match?'Qiziqishga mos natijalar':f.q?'Qidiruv natijalari':'Barcha dasturlar';$('#count').textContent=a.length;
+ sync();const a=results();$('#title').textContent=savedOnly?'Saqlanganlar':f.match?'Qiziqishga mos natijalar':f.q?'Qidiruv natijalari':f.cat||'Barcha dasturlar';$('#count').textContent=a.length;
  $('#categories').innerHTML=cats.map((c,i)=>`<button data-act="category" data-id="${i}" class="${(f.cat||cats[0])===c?'on':''}" aria-pressed="${(f.cat||cats[0])===c}">${icon(catIcon(c))}${c}<small class="cat-count">${i?programs.filter(p=>inCat(p,c)).length:programs.length}</small></button>`).join('');
  $('#badge').hidden=!personal.saved.length;$('#badge').textContent=personal.saved.length;$('#ct').textContent='Taqqoslash'+(personal.compare.length?' ('+personal.compare.length+')':'');
  const active=Object.keys(f).filter(k=>!['sort','cat','q','match'].includes(k)&&f[k]);$('#ft').textContent='Filtrlar'+(active.length?' ('+active.length+')':'');
