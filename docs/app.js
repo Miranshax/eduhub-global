@@ -116,7 +116,7 @@ document.addEventListener('click',e=>{
  case 'cabinet':cabinet();break;
  case 'calendar':calendar(p);break;
  case 'detailLink':case 'share':share(id);break;
- case 'mentor':show('Rasulbek Hasanov bilan mentorlik','<span class="tag pay">Pullik xizmat</span><p>Dastur tanlash, shartlarni tushunish va hujjatlarni tayyorlash bo‘yicha maslahat. Narx, uchrashuv davomiyligi va xizmat tarkibini oldindan kelishib oling.</p><div class="options">'+ext('https://www.linkedin.com/in/rasulbek-hasanov-269106259/','LinkedIn profili','outline')+ext('https://eduhubglobal.uz/#mentorlik','Bog‘lanish','blue')+'</div>');break;
+ case 'mentor':if(modal.open)modal.close();$('#mentorlik').scrollIntoView({block:'start'});break;
  case 'check':{const errors=audit(programs);show('Katalog tekshiruvi','<p>'+programs.length+' ta e’lon · '+programs.filter(p=>!closed(p)).length+' ta qabul ochiq yoki joyga bog‘liq · '+programs.filter(closed).length+' ta yopilgan.</p><div class="panel">'+(errors.map(esc).join('<br>')||'Takroriy manba, bir xil sarlavha, bo‘sh muddat yoki bepul deb ko‘rsatilgan pullik e’lon aniqlanmadi.')+'</div><p>Tekshiruv katalog ichidagi ma’lumotlarni solishtiradi. Tashkilotlarning saytlari avtomatik kuzatilmaydi. Har bir dastur tafsilotida oxirgi tekshiruv sanasi ko‘rsatiladi. 2027-yil 1-yanvarda muddat va narxlar qayta ko‘rib chiqildi.</p>');break}
  case 'sources':show('Manbalar',programs.map(p=>'<p>'+ext(p.url,p.title)+'</p>').join('')+'<h3>Suratlar</h3>'+credits.map((u,i)=>'<p>'+ext(u,['Oksford','Budapesht','Jeneva','San-Diyego','Syurix','Stenford','London'][i]+' · '+new URL(u).hostname)+'</p>').join(''));break;
  }
@@ -127,5 +127,6 @@ document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='sear
 $('#q').addEventListener('input',e=>{f.q=e.target.value.trim().slice(0,160);delete f.match;savedOnly=false;render()});
 modal.addEventListener('close',()=>{if(location.hash&&byId(location.hash.slice(1)))history.replaceState(null,'',location.href.split('#')[0])});
 function init(){readUrl();render();const p=byId(location.hash.slice(1));if(p)details(p)}
+const consultTopic=$('#consult-topic'),consultLink=$('#consult-link');if(consultTopic&&consultLink){const updateConsult=()=>{const topic=consultTopic.value||'Dastur tanlash';consultLink.href='https://t.me/Rasulbek_Hasanov?text='+encodeURIComponent('Assalomu alaykum! EduHub sayti orqali onlayn konsultatsiya so‘ramoqchiman. Mavzu: '+topic+'. Iltimos, vaqt va xizmat narxi haqida ma’lumot bersangiz.');};consultTopic.addEventListener('change',updateConsult);updateConsult()}
 window.addEventListener('popstate',init);window.addEventListener('hashchange',()=>{const p=byId(location.hash.slice(1));if(p)details(p)});init();
 
