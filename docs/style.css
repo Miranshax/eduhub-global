@@ -64,3 +64,7 @@ dialog{width:min(590px,94%);border:none;border-radius:20px;background:var(--pape
 
 /* Keep the original emblem alone in the CSS viewport, without the embedded wordmark. */
 .brand-emblem,.hero-symbol{background-position:56% 34%}.hero-symbol{aspect-ratio:1.08}.brand-emblem{height:30px}.hero-content{padding-top:clamp(48px,7vh,87px)}@media(max-width:680px){.hero-content{padding-top:40px}}
+
+.news-poster{display:block;width:100%;height:auto;border-radius:12px;margin:13px 0}.strip #news-thumb{width:100px;height:56px;object-fit:contain;border-radius:7px;flex:none}.strip #news-thumb[hidden]{display:none}.strip:has(#news-thumb:not([hidden])) .news-mark{display:none}@media(max-width:620px){.strip #news-thumb{width:90px;height:51px}.strip:has(#news-thumb:not([hidden])) .story{min-width:calc(100% - 100px)}.strip:has(#news-thumb:not([hidden])) #newsAll{margin-left:100px}}
+
+.photo.branded-photo{aspect-ratio:16/9;background:#071223}.photo.branded-photo img{object-fit:contain}.poster-country{margin-bottom:8px}.photo.branded-photo .icon{top:8px;right:8px;opacity:.95}
