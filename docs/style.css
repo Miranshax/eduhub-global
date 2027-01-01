@@ -28,3 +28,6 @@ dialog{width:min(590px,94%);border:none;border-radius:20px;background:var(--pape
 .news-card h3{font-size:1.18rem;margin-top:6px}.news-card p{white-space:pre-line}.news-card a{display:inline-block;margin-right:15px;font-weight:600}
 #newsAll[hidden]{display:none}
 @media(max-width:620px){.strip{padding:13px;gap:10px;align-items:start;flex-wrap:wrap}.news-mark{width:36px;height:36px;border-radius:10px}.story{min-width:calc(100% - 50px)}#story{font-size:1rem}.bulletin{margin-bottom:22px}#newsAll{margin-left:46px;background:transparent;color:var(--accent);padding:0;border:0;min-height:30px}}
+
+/* Accessibility and mobile polish */
+.skip-link{position:absolute;left:12px;top:-70px;background:var(--paper);color:var(--accent);padding:10px 15px;border-radius:9px;z-index:10}.skip-link:focus{top:12px}.status-line{font-size:.8rem;font-weight:600;color:var(--good);margin-top:8px}.status-line.expired{color:var(--muted)}.source-warning{border-left:3px solid var(--accent);padding:8px 12px;background:var(--soft);border-radius:6px;overflow-wrap:anywhere}.options a,.options button{max-width:100%;white-space:normal;overflow-wrap:anywhere}.news-card a{max-width:100%;overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}article:hover{transform:none}}

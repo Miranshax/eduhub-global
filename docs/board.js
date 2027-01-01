@@ -37,7 +37,7 @@
   }
   function update(news) {
     items=Array.isArray(news)?news.filter(valid).sort((a,b)=>b.day.localeCompare(a.day)):[];
-    more.hidden=items.length===0;
+    more.hidden=false;
     more.textContent=items.length===1?'Batafsil':'Barcha e’lonlar';
     if(items.length){
       const p=items[0];
@@ -48,10 +48,11 @@
     }else{
       const next=programs.filter(p=>p.date&&!closed(p)).sort((a,b)=>end(a)-end(b))[0];
       title.textContent=next?'Eng yaqin ariza muddati':'E’lonlar';
-      date.textContent=next?dateStr(next.date):'';
+      date.textContent=next?dateStr(next.date):'';if(next)date.dateTime=next.date;else date.removeAttribute?.('datetime');
       story.textContent=next?next.title:'Yangi e’lonlar shu yerda chiqadi';
       story.disabled=!next;
       story.onclick=()=>{if(next)details(next)};
+      more.onclick=()=>show('Kunlik e’lonlar','<div class="panel">Hozircha e’lonlar yo‘q. Yangi e’lonlar tasdiqlangach bu yerda ko‘rinadi.</div>');
     }
   }
   update(window.EDUHUB_NEWS);
