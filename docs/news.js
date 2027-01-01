@@ -1,1 +1,1 @@
-window.EDUHUB_NEWS = [];
+window.EDUHUB_NEWS = [{"day":"2027-01-01","title":"Stanford Mathematics Camp 2027","body":"AQSh · Pullik\n\n10–11-sinf o‘quvchilari uchun matematika dasturi. Algebra, geometriya va isbot yozish ko‘nikmalari zarur. Dastur paytida 18 yoshga to‘lganlar faqat onlayn qatnasha oladi.\n\nO‘qish narxi onlayn yoki kampus shakliga bog‘liq. Ayrim nomzodlar ariza to‘lovidan ozod etilishi mumkin.\n\nAriza muddati: 2027-01-07 · 23:59, Kaliforniya vaqti","url":"https://sumac.spcs.stanford.edu/sumac-admissions","slug":"862abe976071e157"}];
